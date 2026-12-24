@@ -8,7 +8,7 @@ use mylib.defCDCM.all;
 entity CbtRx is
   generic
   (
-    kFamily            : string;  -- "7S":7-series, "US":UltraScale
+    kFamily            : string;  -- "7S":7-series, "US":UltraScale, "USP":UltraScale+
     -- CDCM-RX --
     genIDELAYCTRL      : boolean; -- If TRUE, IDELAYCTRL is instantiated.
     kDiffTerm          : boolean; -- IBUF DIFF_TERM
@@ -563,12 +563,13 @@ begin
     );
 
 
-  g_us : if kFamily = "US" generate
+  g_us : if IsUltraScale(kFamily) generate
   begin
 
   u_cdcm_rx : entity mylib.CdcmRx_US
     generic map
     (
+      kSimDevice         => GetSimDevice(kFamily),
       genIDELAYCTRL      => genIDELAYCTRL,
       kDiffTerm          => kDiffTerm,
       kRxPolarity        => kRxPolarity,

@@ -24,7 +24,7 @@ use mylib.defCDCM.all;
 entity CdcmTx is
   generic
   (
-    kFamily        : string;  -- "7S":7-series, "US":UltraScale
+    kFamily        : string;  -- "7S":7-series, "US":UltraScale, "USP":UltraScale+
     kIoStandard    : string;  -- IOSTANDARD of OBUFDS
     kTxPolarity    : boolean; -- true: inverse polarity
     kCdcmModWidth  : integer; -- # of time slices of the CDCM signal
@@ -126,12 +126,15 @@ begin
 
   gen_cdcm8 : if kCdcmModWidth = 8 generate
 
-    g_us : if kFamily = "US" generate
+    g_us : if IsUltraScale(kFamily) generate
     begin
 
       u_cdcm_tx_oserdes : entity mylib.Cdcm8TxImpl_US
         generic map
-        (-- width of the data for the system
+        (
+          -- SIM_DEVICE of the I/O primitives
+          kSimDevice  => GetSimDevice(kFamily),
+          -- width of the data for the system
           kSysW       => kWidthSys,
           -- width of the data for the device
           kDevW       => kWidthDev-2,

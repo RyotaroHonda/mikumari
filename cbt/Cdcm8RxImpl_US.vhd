@@ -16,6 +16,7 @@ use mylib.defCDCM.all;
 entity Cdcm8RxImpl_US is
   generic
   (
+    kSimDevice    : string; -- SIM_DEVICE of the I/O primitives: "ULTRASCALE" or "ULTRASCALE_PLUS"
     kSysW         : integer:= 1;  -- width of the ata for the system
     kDevW         : integer:= 8; -- width of the ata for the device
     kSelCount     : integer:= 3; -- Selects the counter to use for IDELAYCTRL
@@ -80,6 +81,7 @@ architecture RTL of Cdcm8RxImpl_US is
 
   component Cdcm8RxImpl_US_verilog
     generic (
+        kSimDevice    : string  := "ULTRASCALE_PLUS";
         kSysW         : integer := 1;
         kDevW         : integer := 8;
         kSelCount     : integer := 3;
@@ -123,6 +125,7 @@ begin
 
     u_cdcm_rx_iserdes: Cdcm8RxImpl_US_verilog
     generic map (
+        kSimDevice    => kSimDevice,
         kSysW         => kSysW,
         kDevW         => kDevW,
         kSelCount     => kSelCount,
