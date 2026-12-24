@@ -16,6 +16,7 @@ use mylib.defCDCM.all;
 entity Cdcm8TxImpl_US is
   generic
   (
+    kSimDevice   : string; -- SIM_DEVICE of the I/O primitives: "ULTRASCALE" or "ULTRASCALE_PLUS"
     kSysW        : integer:= 1;  -- width of the ata for the system
     kDevW        : integer:= 8; -- width of the ata for the device
     kIoStandard  : string:= "LVDS" -- IOSTANDARD of OBUFDS
@@ -40,6 +41,7 @@ architecture RTL of Cdcm8TxImpl_US is
 
     component Cdcm8TxImpl_US_verilog
         generic (
+            kSimDevice   : string := "ULTRASCALE_PLUS";
             kSysW        : integer := 1;
             kDevW        : integer := 8;
             kIoStandard  : string := "LVDS";
@@ -75,7 +77,9 @@ begin
     --u_cdcm_rx_iserdes : entity mylib.Cdcm8TxImpl_verilog
     u_cdcm_rx_iserdes: Cdcm8TxImpl_US_verilog
       generic map
-      (-- width of the data for the system
+      (
+        kSimDevice  => kSimDevice,
+        -- width of the data for the system
         kSysW       => kSysW,
         -- width of the data for the device
         kDevW       => kDevW,

@@ -43,6 +43,7 @@ module Cdcm8TxImpl_US_verilog(
         ioReset
     );
 
+    parameter kSimDevice = "ULTRASCALE_PLUS"; // SIM_DEVICE: "ULTRASCALE" or "ULTRASCALE_PLUS"
     parameter kSysW = 1;    //width of the ata for the system
     parameter kDevW = 8;    //width of the ata for the device
     parameter kIoStandard = "LVDS"; //IOSTANDARD of OBUFDS
@@ -86,7 +87,7 @@ module Cdcm8TxImpl_US_verilog(
     OSERDESE3
     #(
         .DATA_WIDTH(8),
-        .SIM_DEVICE            ("ULTRASCALE_PLUS")
+        .SIM_DEVICE            (kSimDevice)
     )
     u_OSERDESE3_master(
         .CLK(clkIn),

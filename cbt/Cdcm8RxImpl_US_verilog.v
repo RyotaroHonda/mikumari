@@ -55,6 +55,7 @@ module Cdcm8RxImpl_US_verilog(
 
     );
 
+    parameter kSimDevice = "ULTRASCALE_PLUS"; // SIM_DEVICE: "ULTRASCALE" or "ULTRASCALE_PLUS"
     parameter kSysW = 1;
     parameter kDevW = 8;
     parameter kSelCount = 3;
@@ -296,7 +297,7 @@ endgenerate
          .DELAY_TYPE            ("VAR_LOAD"),              // FIXED, VARIABLE, or VAR_LOADABLE
          .DELAY_VALUE           (kDELAY_VALUE),
          .REFCLK_FREQUENCY       (kFreqRefClk),
-         .SIM_DEVICE            ("ULTRASCALE_PLUS")
+         .SIM_DEVICE            (kSimDevice)
        )
        idelaye3_bus_master(
          .CASC_OUT(CASC_OUT), // 1-bit output: Cascade delay output to ODELAY input cascade
@@ -323,7 +324,7 @@ endgenerate
          .DELAY_TYPE            ("VAR_LOAD"),              // FIXED, VARIABLE, or VAR_LOADABLE
          .DELAY_VALUE           (kDELAY_VALUE),                  // Initial delay in ps (DELAY_FORMAT = "TIME").
          .REFCLK_FREQUENCY       (kFreqRefClk),
-         .SIM_DEVICE            ("ULTRASCALE_PLUS")
+         .SIM_DEVICE            (kSimDevice)
        )
        idelaye3_bus_slave(
          .CASC_OUT(), // 1-bit output: Cascade delay output to ODELAY input cascade
@@ -354,7 +355,7 @@ endgenerate
       .IS_CLK_B_INVERTED(1'b0), // Optional inversion for CLK_B
       .IS_CLK_INVERTED(1'b0), // Optional inversion for CLK
       .IS_RST_INVERTED(1'b0), // Optional inversion for RST
-      .SIM_DEVICE("ULTRASCALE_PLUS") // Set the device version (ULTRASCALE)
+      .SIM_DEVICE(kSimDevice) // Set the device version (ULTRASCALE, ULTRASCALE_PLUS)
    )
    ISERDESE3_inst (
       .FIFO_EMPTY(), // 1-bit output: FIFO empty flag

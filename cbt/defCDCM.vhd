@@ -4,6 +4,11 @@ use ieee.numeric_std.all;
 
 package defCDCM is
 
+  -- FPGA family ------------------------------------------------------------------------
+  -- kFamily: "7S":7-series, "US":UltraScale, "USP":UltraScale+
+  function IsUltraScale(family : string) return boolean; -- TRUE for both "US" and "USP"
+  function GetSimDevice(family : string) return string;  -- SIM_DEVICE of the UltraScale/UltraScale+ I/O primitives
+
   -- SerDes parameter --
   constant kWidthSys        : integer:= 1;
   constant kWidthDev        : integer:= 10;
@@ -204,6 +209,22 @@ end package defCDCM;
 -- Package body
 -- ----------------------------------------------------------------------------------
 package body defCDCM is
+
+  -- IsUltraScale --------------------------------------------------------------
+  function IsUltraScale(family : string) return boolean is
+  begin
+    return family = "US" or family = "USP";
+  end IsUltraScale;
+
+  -- GetSimDevice --------------------------------------------------------------
+  function GetSimDevice(family : string) return string is
+  begin
+    if(family = "USP") then
+      return "ULTRASCALE_PLUS";
+    else
+      return "ULTRASCALE";
+    end if;
+  end GetSimDevice;
 
   -- TdcFineCount --------------------------------------------------------------
   function TdcFineCount(bit_patt : std_logic_vector) return signed is

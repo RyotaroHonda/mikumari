@@ -12,7 +12,7 @@ use mylib.defMikumari.all;
 
 entity MikumariBlock is
   generic (
-    kFamily          : string;  -- "7S":7-series, "US":UltraScale
+    kFamily          : string;  -- "7S":7-series, "US":UltraScale, "USP":UltraScale+
     -- CBT generic -------------------------------------------------------------
     -- CDCM-Mod-Pattern --
     kCdcmModWidth    : integer; -- # of time slices of the CDCM signal

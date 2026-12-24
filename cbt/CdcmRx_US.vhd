@@ -25,6 +25,7 @@ use mylib.defCDCM.all;
 entity CdcmRx_US is
   generic
   (
+    kSimDevice         : string;  -- SIM_DEVICE of the I/O primitives: "ULTRASCALE" or "ULTRASCALE_PLUS"
     genIDELAYCTRL      : boolean; -- If TRUE, IDELAYCTRL is instantiated.
     kDiffTerm          : boolean; -- IBUF DIFF_TERM
     kRxPolarity        : boolean; -- If true, inverts Rx polarity
@@ -371,6 +372,7 @@ begin
     u_cdcm_rx_iserdes: entity mylib.Cdcm8RxImpl_US
       generic map
       (
+        kSimDevice    => kSimDevice,
 
         kSysW         => kWidthSys,
         kDevW         => kWidthDev-2,
